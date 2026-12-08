@@ -9,7 +9,10 @@ typedef struct{
     double v0;      //Velocidad inicial
     double tMax;    //Tiempo maximo de la simulacion
     double dt;      //Diferencial del tiempo
-    int tipoFuerza; //Constante, impulso y senoidal
+    int tipoFuerza; //Constante, senoidal e impulso
+    double Fo;
+    double omega;   //Caso: fuerza sinusoidal
+    double tImpulso;
 }Parametros;
 
 typedef struct{
@@ -24,7 +27,7 @@ int leer_parametros (Parametros *p);             //Puntero para modificar direct
 void clasificar_amortiguamiento (Parametros p);  //Sin puntero (procedimiento de lectura);
 
 //Persona 2 (Ramiro)
-double calcular_fuerza (double t, int tipo_fuerza);  //validar primero el tipo de fuerza (1,2 o 3)
+double calcular_fuerza (double t, int tipo_fuerza, double Fo, double omega, double tImpulso);  //validar primero el tipo de fuerza (1,2 o 3)
 
 //Persona 3 (Diego)
 void calcular_estadisticas (Estado *resultados, int total_pasos, double *x_max, double *t_estabilizacion);
