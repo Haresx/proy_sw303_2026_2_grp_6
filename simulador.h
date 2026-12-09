@@ -23,19 +23,18 @@ typedef struct{
 
 //Funciones
 //Persona 1 (Leyton)
-int leer_parametros (Parametros *p);             //Puntero para modificar directamente los valores
-void clasificar_amortiguamiento (Parametros p);  //Sin puntero (procedimiento de lectura);
+int leer_parametros (Parametros *p);            
+void clasificar_amortiguamiento (Parametros p);  
 
 //Persona 2 (Ramiro)
-double calcular_fuerza (double t, int tipo_fuerza, double Fo, double omega, double tImpulso);  //validar primero el tipo de fuerza (1,2 o 3)
+double calcular_fuerza (double t, int tipo_fuerza, double Fo, double omega, double tImpulso);  
 
 //Persona 3 (Diego)
 void calcular_estadisticas (Estado *resultados, int total_pasos, double *x_max, double *t_estabilizacion);
-int generar_csv (const char *nombre_archivo, Estado *resultados, int total_pasos);  //gestor de archivos
+int generar_csv (const char *nombre_archivo, Estado *resultados, int total_pasos);  
 
 //Persona 4 (Leonardo)
-void runge_kutta4 (Parametros p, Estado *resultados, int *total_pasos);     //parte esencial de la parte matematica
-
+void runge_kutta4 (Parametros p, Estado *resultados, int *total_pasos);    
 int validar_parametros (Parametros p);
 Estado* ejecutar_simulacion (Parametros p, int *total_pasos);
 

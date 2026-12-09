@@ -6,16 +6,16 @@
 
 
 
-int leer_linea (char *buffer, int tam){ //Lee una linea completa de la consola (evita que quede basura en la entrada)
+int leer_linea (char *buffer, int tam){ 
     if(fgets(buffer, tam, stdin) == NULL){
-        return 0;   //EOF o error de lectura
+        return 0;   
     }
     buffer[strcspn(buffer, "\n")] = '\0';
     return 1;
 }
 
 
-void limpiar_entrada (){ //Descarta lo que haya quedado en stdin despues de un scanf
+void limpiar_entrada (){ 
     int c = getchar();
     while(c != '\n' && c != EOF){
         c = getchar();
@@ -27,10 +27,10 @@ int leer_opcion (){
     int opcion;
 
     if(!leer_linea(linea, sizeof(linea))){
-        return 0;   //Si se cierra la entrada, se sale del programa
+        return 0;   
     }
     if(sscanf(linea, "%d", &opcion) != 1){
-        return -1;  //Opcion invalida
+        return -1;  
     }
     return opcion;
 }
@@ -103,8 +103,6 @@ void abrir_grafica (Estado *resultados, int total_pasos){
         return;
     }
 
-    //nombre_png = NULL -> no se guarda imagen
-    //con_velocidad = 0 -> inicia solo con la posicion (la tecla V agrega la velocidad)
     if(!graficar_raylib(NULL, resultados, total_pasos, 0)){
         printf("No se pudo abrir la grafica.\n");
     }
@@ -117,8 +115,8 @@ int main (){
     int total_pasos = 0;
     double x_max = 0.0;
     double t_estabilizacion = 0.0;
-    int configurado = 0;    //1 si ya se ingresaron parametros validos
-    int simulado = 0;       //1 si ya hay resultados en memoria
+    int configurado = 0;    
+    int simulado = 0;       
     int opcion;
 
     do{
@@ -126,8 +124,8 @@ int main (){
         opcion = leer_opcion();
 
         switch(opcion){
-            case 1:   //CU-01: Configurar parametros
-                //Si se reconfigura, los resultados anteriores ya no corresponden
+            case 1:  
+                
                 free(resultados);
                 resultados = NULL;
                 total_pasos = 0;
@@ -141,10 +139,10 @@ int main (){
                     configurado = 0;
                     printf("\nNo se pudo configurar. Intente nuevamente.\n");
                 }
-                //leer_parametros ya deja la entrada limpia
+                
                 break;
 
-            case 2:   //CU-02: Simular movimiento
+            case 2:   
                 if(!configurado){
                     printf("\nPrimero debe configurar los parametros (opcion 1).\n");
                     break;
@@ -164,7 +162,7 @@ int main (){
                 clasificar_amortiguamiento(p);
                 break;
 
-            case 3:   //CU-03: Visualizar resultados
+            case 3:   
                 if(!simulado){
                     printf("\nPrimero debe simular el movimiento (opcion 2).\n");
                     break;
@@ -176,7 +174,7 @@ int main (){
 #endif
                 break;
 
-            case 4:   //CU-04: Exportar a CSV
+            case 4:   
                 if(!simulado){
                     printf("\nPrimero debe simular el movimiento (opcion 2).\n");
                     break;
