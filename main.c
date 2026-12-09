@@ -94,7 +94,6 @@ void mostrar_resumen (Estado *resultados, int total_pasos, double x_max, double 
 #ifdef USAR_RAYLIB
 void abrir_grafica (Estado *resultados, int total_pasos){
     char resp[16];
-    char png[128];
 
     printf("Desea abrir la grafica? (s/n): ");
     if(!leer_linea(resp, sizeof(resp))){
@@ -104,21 +103,9 @@ void abrir_grafica (Estado *resultados, int total_pasos){
         return;
     }
 
-    printf("Nombre del PNG para guardarla (Enter = no guardar): ");
-    if(!leer_linea(png, sizeof(png))){
-        png[0] = '\0';
-    }
-
     //nombre_png = NULL -> no se guarda imagen
     //con_velocidad = 0 -> inicia solo con la posicion (la tecla V agrega la velocidad)
-    int exito;
-    if(png[0] == '\0'){
-        exito = graficar_raylib(NULL, resultados, total_pasos, 0);
-    } else {
-        exito = graficar_raylib(png, resultados, total_pasos, 0);
-    }
-
-    if(!exito){
+    if(!graficar_raylib(NULL, resultados, total_pasos, 0)){
         printf("No se pudo abrir la grafica.\n");
     }
 }
