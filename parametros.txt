@@ -1,0 +1,12 @@
+# Caso 1: subamortiguado, vibracion libre
+m = 1
+k = 100
+c = 2
+x0 = 0.1
+v0 = 0
+tMax = 5
+dt = 0.01
+tipoFuerza = 1     # 1 constante, 2 senoidal, 3 impulso
+Fo = 0
+# omega = 10       # solo si tipoFuerza = 2
+# tImpulso = 0.5   # solo si tipoFuerza = 3

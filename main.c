@@ -141,7 +141,7 @@ int main (){
                     configurado = 0;
                     printf("\nNo se pudo configurar. Intente nuevamente.\n");
                 }
-                limpiar_entrada();  //scanf deja el '\n' en el buffer
+                //leer_parametros ya deja la entrada limpia
                 break;
 
             case 2:   //CU-02: Simular movimiento
