@@ -35,4 +35,10 @@ int generar_csv (const char *nombre_archivo, Estado *resultados, int total_pasos
 
 //Persona 4 (Leonardo)
 void runge_kutta4 (Parametros p, Estado *resultados, int *total_pasos);     //parte esencial de la parte matematica
+
+int validar_parametros (Parametros p);
+Estado* ejecutar_simulacion (Parametros p, int *total_pasos);
+
+int graficar_raylib (const char *nombre_png, Estado *resultados, int total_pasos, int con_velocidad);
+
 #endif
