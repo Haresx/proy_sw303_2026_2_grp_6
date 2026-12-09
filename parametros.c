@@ -52,7 +52,7 @@ int leer_parametros (Parametros *p) {
     
     printf("Ingrese el tipo de fuerza que se usara ");
     printf("1- Contante\n2- Impulso\n3-Senoidal\n");
-    if (scanf("%d",&(p->tipoFuerza))!= 1||(p->tipoFuerza!=1 && p->tipoFuerza!=2 && p->tipoFuerza!=3)) {
+    if (scanf("%d",&(p->tipoFuerza))!= 1||(p->tipoFuerza < 1 || p->tipoFuerza > 3)) {
         ImprimirError();
         return 0;
     }
@@ -72,7 +72,7 @@ int leer_parametros (Parametros *p) {
     }
     
     printf("Ingrese el tiempo de impulso tImpulso: ");
-    if (scanf("%lf",&(p->tImpulso))!=1 || p->tImpulso <0.0) {
+    if (scanf("%lf",&(p->tImpulso))!=1 || p->tImpulso <=0.0) {
         ImprimirError();
         return 0;
     }
@@ -102,7 +102,7 @@ typedef enum {
     SOBREAMORTIGUADO,
 }TipoAmortiguamiento;
 
-void clasificar_mortiguamiento (Parametros p) {
+void clasificar_amortiguamiento (Parametros p) {
     const double epsilon = 1e-9;
     double zeta=p.c / (2.0 * sqrt(p.m * p.k));
     TipoAmortiguamiento estado;
