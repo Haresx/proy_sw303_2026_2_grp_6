@@ -65,7 +65,11 @@ void mostrar_resumen (Estado *resultados, int total_pasos, double x_max, double 
     printf("\n------------------- RESULTADOS -------------------\n");
     printf("Pasos calculados          : %d\n", total_pasos);
     printf("Desplazamiento maximo     : %.4f m\n", x_max);
-    printf("Tiempo de estabilizacion  : %.4f s (tolerancia 5%%)\n", t_est);
+    if(t_est < 0.0){
+        printf("Tiempo de estabilizacion  : No se estabiliza en el tiempo simulado (tolerancia 5%%)\n");
+    } else {
+        printf("Tiempo de estabilizacion  : %.4f s (tolerancia 5%%)\n", t_est);
+    }
 
     //Se muestran como maximo ~10 filas repartidas a lo largo de la simulacion
     int salto = total_pasos / 10;
