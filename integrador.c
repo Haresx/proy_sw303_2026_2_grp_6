@@ -4,11 +4,7 @@
 
 double calcular_aceleracion(double t, double x, double v, Parametros p) {
     
-<<<<<<< Updated upstream
-    double fuerza = calcular_fuerza(t, p); 
-=======
     double fuerza = calcular_fuerza(t, p.tipoFuerza, p.Fo, p.omega, p.tImpulso); 
->>>>>>> Stashed changes
     return (fuerza - (p.c * v) - (p.k * x)) / p.m; //formula de la segunda derivada despejada(aceleracion)
 }
 
