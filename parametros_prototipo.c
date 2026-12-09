@@ -1,0 +1,98 @@
+#include <stdio.h>
+#include <math.h>
+#include "simulador.h"
+
+void ImprimirError () {
+    printf("La entrada es invalida o no se pudo leer");
+}
+
+//Se realiza la verificacion de cada parametro
+int leer_parametros (Parametros *p) {
+    printf("Ingrese el valor de la masa (kg): ");
+    if (scanf("%lf",&(p->m)) != 1 || p->m<0.0 ) {
+        ImprimirError();
+        return 0;
+    }
+    
+    printf("Ingrese la constante de rigidez del resorte (N/m) ");
+    if (scanf("%lf",&(p->k)) != 1 || p->k <0.0) {
+        ImprimirError();
+        return 0;
+    }
+    
+    printf("Ingrese la constante de amortiguamiento ()");
+    if (scanf("%lf",&(p->c)) != 1 || p->c <0.0) {
+        ImprimirError();
+        return 0;
+    }
+    
+    printf("Ingrese la posicion inicial x0: ");
+    if (scanf("%lf",&(p->x0)) != 1 || p->x0 <0.0) {
+        ImprimirError();
+        return 0;
+    }
+    
+    printf("Ingrese la velocidad inicial (v0)");
+    if (scanf("%lf",&(p->v0)) != 1 || p->v0 <0.0) {
+        ImprimirError();
+        return 0;
+    }
+    
+    printf("Cual sera el tiempo maximo de la simulacion?");
+    if (scanf("%lf",&(p->tMax)) != 1 || p->tMax <0.0) {
+        ImprimirError();
+        return 0;
+    }
+    
+    printf("Ingrese el diferencial del tiempo que se usara (s): ");
+    if (scanf("%lf",&(p->dt)) != 1 || p->dt <0.0) {
+        ImprimirError();
+        return 0;
+    }
+    
+    printf("Ingrese el tipo de fuerza que se usara ");
+    printf("1- Contante\n2- Impulso\n3-Senoidal\n");
+    if (scanf("%d",&(p->tipoFuerza))!= 1||(p->tipoFuerza!=1 && p->tipoFuerza!=2 && p->tipoFuerza!=3)) {
+        ImprimirError();
+        return 0;
+    }
+    
+    return 1;
+}
+
+
+typedef enum {
+    SUBAMORTIGUADO,
+    CRITICO,
+    SOBREAMORTIGUADO,
+}TipoAmortiguamiento;
+
+void Clasificar_Amortiguamiento (Parametros p) {
+    const double epsilon = 1e-9;
+    double zeta=p.c / (2.0 * sqrt(p.m * p.k));
+    TipoAmortiguamiento estado;
+    if (p.m <= 0.0 || p.k <= 0.0 || p.c < 0.0) {
+        printf("Parametros fisicos invalidos para clasificar el amortiguamiento.\n");
+        return;
+    }
+    
+    if ( fabs(zeta - 1.0) <= epsilon) {
+        estado = CRITICO;
+    } else if (zeta < 1.0) {
+        estado = SUBAMORTIGUADO;
+    } else {
+        estado = SOBREAMORTIGUADO;
+    }
+    
+    switch (estado) {
+        case SUBAMORTIGUADO:
+            printf("Amortiguamiento: SUBAMORTIGUADO (zeta = %.4f)\n", zeta);
+            break;
+        case CRITICO:
+            printf("Amortiguamiento: CRITICO (zeta = %.4f)\n", zeta);
+            break;
+        case SOBREAMORTIGUADO:
+            printf("Amortiguamiento: SOBREAMORTIGUADO (zeta = %.4f)\n", zeta);
+            break;
+    }
+}
