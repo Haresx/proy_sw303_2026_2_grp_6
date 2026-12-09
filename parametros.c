@@ -33,7 +33,7 @@ int leer_parametros (Parametros *p) {
     }
     
     printf("Ingrese la velocidad inicial v0 (m/s): ");
-    if (scanf("%lf",&(p->v0))) {
+    if (scanf("%lf",&(p->v0))!= 1) {
         ImprimirError();
         return 0;
     }

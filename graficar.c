@@ -156,17 +156,22 @@ static void dibujar_panel(Rectangle area, const Estado *res, int n,
     #undef PY
 }
 
-void graficar_resultados(Estado *resultados, int total_pasos, double x_max, double t_estabilizacion) {
+int graficar_raylib(const char *nombre_png, Estado *resultados, int total_pasos, int con_velocidad) {
     if (resultados == NULL || total_pasos < 2) {
         printf("No hay datos suficientes para graficar.\n");
-        return;
+        return 0;
     }
+
+    // Los datos que necesita el grafico se calculan aqui a partir de los resultados
+    double x_max = 0.0, t_estabilizacion = 0.0;
+    calcular_estadisticas(resultados, total_pasos, &x_max, &t_estabilizacion);
 
     SetConfigFlags(FLAG_MSAA_4X_HINT);
     InitWindow(ANCHO, ALTO, "Simulador de vibraciones mecanicas");
     SetTargetFPS(60);
 
-    int mostrar_velocidad = 0;
+    int guardar_png = (nombre_png != NULL && nombre_png[0] != '\0');
+    int mostrar_velocidad = con_velocidad ? 1 : 0;
     double t_fin = resultados[total_pasos - 1].tiempoActual;
     if (t_fin <= 0.0) t_fin = 1.0;
 
@@ -221,7 +226,20 @@ void graficar_resultados(Estado *resultados, int total_pasos, double x_max, doub
                  ALTO - 24, 16, COLOR_MARCA);
 
         EndDrawing();
+
+        // Se guarda la imagen despues de dibujar el primer cuadro
+        if (guardar_png) {
+            Image img = LoadImageFromScreen();
+            if (ExportImage(img, nombre_png)) {
+                printf("Grafica guardada en \"%s\".\n", nombre_png);
+            } else {
+                printf("No se pudo guardar la imagen \"%s\".\n", nombre_png);
+            }
+            UnloadImage(img);
+            guardar_png = 0;
+        }
     }
 
     CloseWindow();
+    return 1;
 }
