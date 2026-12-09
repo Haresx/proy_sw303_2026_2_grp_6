@@ -52,14 +52,14 @@ int leer_parametros (Parametros *p) {
     
     printf("Ingrese el tipo de fuerza que se usara ");
     printf("1- Contante\n2- Impulso\n3-Senoidal\n");
-    if (scanf("%d",&(p->tipoFuerza))!= 1||(p->tipoFuerza!=1 && p->tipoFuerza!=2 && p->tipoFuerza!=3)) {
+    if (scanf("%d",&(p->tipoFuerza))!= 1||(p->tipoFuerza < 1 || p->tipoFuerza > 3)) {
         ImprimirError();
         return 0;
     }
     
     if (p->tipoFuerza==3) {
         printf("Ingrese el omega: ");
-        if (scanf("%lf",&(p->omega)!=1 || p->omega < 0.0)) {
+        if (scanf("%lf",&(p->omega))!=1 || p->omega < 0.0) {
             ImprimirError();
             return 0;
         }
@@ -72,7 +72,7 @@ int leer_parametros (Parametros *p) {
     }
     
     printf("Ingrese el tiempo de impulso tImpulso: ");
-    if (scanf("%lf",&(p->tImpulso))!=1 || p->tImpulso <0.0) {
+    if (scanf("%lf",&(p->tImpulso))!=1 || p->tImpulso <=0.0) {
         ImprimirError();
         return 0;
     }
@@ -80,6 +80,21 @@ int leer_parametros (Parametros *p) {
     return 1;
 }
 
+int validar_parametros (Parametros p) {
+    if (p.m <= 0.0 || p.k <= 0.0 || p.c < 0.0) { //c = 0 es el caso sin amortiguamiento
+        return 0;
+    }
+    if (p.tMax <= 0.0 || p.dt <= 0.0 || p.dt > p.tMax) {
+        return 0;
+    }
+    if (p.tipoFuerza < 1 || p.tipoFuerza > 3) {
+        return 0;
+    }
+    if (p.tipoFuerza == 3 && p.tImpulso <= 0.0) { //Un impulso sin duracion no aplica fuerza
+        return 0;
+    }
+    return 1;
+}
 
 typedef enum {
     SUBAMORTIGUADO,
@@ -87,7 +102,7 @@ typedef enum {
     SOBREAMORTIGUADO,
 }TipoAmortiguamiento;
 
-void clasificar_Amortiguamiento (Parametros p) {
+void clasificar_amortiguamiento (Parametros p) {
     const double epsilon = 1e-9;
     double zeta=p.c / (2.0 * sqrt(p.m * p.k));
     TipoAmortiguamiento estado;
