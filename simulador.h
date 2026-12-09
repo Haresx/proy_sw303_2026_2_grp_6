@@ -38,6 +38,6 @@ void runge_kutta4 (Parametros p, Estado *resultados, int *total_pasos);
 int validar_parametros (Parametros p);
 Estado* ejecutar_simulacion (Parametros p, int *total_pasos);
 
-int graficar_raylib (const char *nombre_png, Estado *resultados, int total_pasos, int con_velocidad);
+int graficar_raylib (Estado *resultados, int total_pasos);  
 
 #endif
