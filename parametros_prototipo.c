@@ -57,6 +57,26 @@ int leer_parametros (Parametros *p) {
         return 0;
     }
     
+    if (p->tipoFuerza==3) {
+        printf("Ingrese el omega: ");
+        if (scanf("%lf",&(p->omega)!=1 || p->omega < 0.0)) {
+            ImprimirError();
+            return 0;
+        }
+    }
+    
+    printf("Ingrese la fuerza inicial Fo: ");
+    if (scanf("%lf",&(p->Fo))!=1 || p->Fo < 0.0) {
+        ImprimirError();
+        return 0;
+    }
+    
+    printf("Ingrese el tiempo de impulso tImpulso: ");
+    if (scanf("%lf",&(p->tImpulso))!=1 || p->tImpulso <0.0) {
+        ImprimirError();
+        return 0;
+    }
+    
     return 1;
 }
 
@@ -67,7 +87,7 @@ typedef enum {
     SOBREAMORTIGUADO,
 }TipoAmortiguamiento;
 
-void Clasificar_Amortiguamiento (Parametros p) {
+void clasificar_Amortiguamiento (Parametros p) {
     const double epsilon = 1e-9;
     double zeta=p.c / (2.0 * sqrt(p.m * p.k));
     TipoAmortiguamiento estado;
